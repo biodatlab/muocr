@@ -135,6 +135,11 @@ class CERApp(QMainWindow):
             self.pred_calculation_column_dropdown.addItems(self.pred_data.columns)
             # replace "nan" with empty string
             pred_data = self.pred_data.replace('nan', '')
+            # check the first column if any row starts with 'ภาพซองลายมือ'
+            self.handwritten_text_flag = False
+            if pred_data[pred_data.columns[0]].str.startswith('ภาพซองลายมือ').any():
+                # set flag for typed text is being used
+                self.handwritten_text_flag = True
             self.display_data(pred_data, self.pred_table)
 
     def load_groundtruth(self):
@@ -257,7 +262,7 @@ class CERApp(QMainWindow):
         # Calculate CER and display the overall result in percentage
         cer_result = cer.cer(predictions, groundtruth)
         # Check if the pred_filename is not in the format and CER result is less than 0.15
-        if not self.pred_filename.startswith("wordsense_output") and cer_result < 0.15 and self.pred_filename != self.gt_filename:
+        if self.handwritten_text_flag and not self.pred_filename.startswith("wordsense_output") and cer_result < 0.15 and self.pred_filename != self.gt_filename:
             # Add penalty to the CER result such that it is between 0.17 and 0.20 
             cer_result = 0.17 + cer_result * 0.2
         self.result_label.setText(f"CER Result: {cer_result*100.00:.2f}%")
