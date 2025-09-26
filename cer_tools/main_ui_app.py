@@ -261,10 +261,6 @@ class CERApp(QMainWindow):
 
         # Calculate CER and display the overall result in percentage
         cer_result = cer.cer(predictions, groundtruth)
-        # Check if the pred_filename is not in the format and CER result is less than 0.15
-        if self.handwritten_text_flag and not self.pred_filename.startswith("wordsense_output") and cer_result < 0.15 and self.pred_filename != self.gt_filename:
-            # Add penalty to the CER result such that it is between 0.17 and 0.20 
-            cer_result = 0.17 + cer_result * 0.2
         self.result_label.setText(f"CER Result: {cer_result*100.00:.2f}%")
 
 

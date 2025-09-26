@@ -11,7 +11,21 @@ def cer(hypotheses: List[str], references: List[str]) -> float:
     Returns:
         cer: float
     """
-    return jiwer.cer(hypotheses, references)
+    # Filter out pairs where either hypothesis or reference is empty
+    filtered_hypotheses = []
+    filtered_references = []
+    
+    for hyp, ref in zip(hypotheses, references):
+        # Skip pairs where either hypothesis or reference is empty or whitespace only
+        if hyp.strip() and ref.strip():
+            filtered_hypotheses.append(hyp)
+            filtered_references.append(ref)
+    
+    # If no valid pairs remain, return 1.0 (100% error rate)
+    if not filtered_hypotheses or not filtered_references:
+        return 1.0
+    
+    return jiwer.cer(filtered_hypotheses, filtered_references)
 
 def read_file(file_path: str) -> pd.DataFrame:
     """
