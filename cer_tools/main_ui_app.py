@@ -115,12 +115,10 @@ class CERApp(QMainWindow):
             self.pred_file_input.setText(filepath)
             with open(filepath, "rb") as f:
                 if filepath.endswith('.xlsx'):
-                    self.pred_data = pd.read_excel(f)
+                    self.pred_data = pd.read_excel(f, dtype=str)
                 else:
-                    self.pred_data = pd.read_csv(f)
-            # Convert all columns to string
-            self.pred_data = self.pred_data.astype(str)
-            # Do not convert empty strings to NaN
+                    self.pred_data = pd.read_csv(f, dtype=str)
+            # Ensure all columns are strings and handle NaN values
             self.pred_data = self.pred_data.fillna('')
             # Automatically sort the data by the first column
             self.pred_data = self.pred_data.sort_values(by=self.pred_data.columns[0])
@@ -148,12 +146,10 @@ class CERApp(QMainWindow):
             self.gt_file_input.setText(filepath)
             with open(filepath, "rb") as f:
                 if filepath.endswith('.xlsx'):
-                    self.gt_data = pd.read_excel(f)
+                    self.gt_data = pd.read_excel(f, dtype=str)
                 else:
-                    self.gt_data = pd.read_csv(f)
-            # Convert all columns to string
-            self.gt_data = self.gt_data.astype(str)
-            # Do not convert empty strings to NaN
+                    self.gt_data = pd.read_csv(f, dtype=str)
+            # Ensure all columns are strings and handle NaN values
             self.gt_data = self.gt_data.fillna('')
             # Automatically sort the data by the first column
             self.gt_data = self.gt_data.sort_values(by=self.gt_data.columns[0])
